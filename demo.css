@@ -1,0 +1,15 @@
+/* Bandeau commun à toutes les démos : indique clairement qu'il s'agit d'un projet fictif. */
+.demo-banner {
+  position: relative; z-index: 1000;
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.4rem 1rem;
+  padding: 0.55rem 1rem;
+  font: 500 0.8rem/1.4 "Inter", system-ui, sans-serif;
+  color: #ece9f5; background: #12101b; border-bottom: 1px solid rgba(167, 139, 250, 0.35);
+  text-align: center;
+}
+.demo-banner strong { color: #c4b5fd; font-weight: 600; }
+.demo-banner a {
+  color: #fff; text-decoration: none; padding: 0.2rem 0.7rem; border-radius: 999px;
+  border: 1px solid rgba(167, 139, 250, 0.45); transition: background 0.25s;
+}
+.demo-banner a:hover { background: rgba(139, 92, 246, 0.25); }

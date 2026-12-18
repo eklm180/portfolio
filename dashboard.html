@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard analytique (projet de démonstration)</title>
+  <meta name="description" content="Projet de démonstration : tableau de bord analytique avec données fictives générées." />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="demo.css" />
+  <style>
+    :root { --bg: #08070d; --side: #0e0c16; --card: #13101e; --line: #221d33; --text: #ece9f5; --muted: #8e88a3; --v: #a78bfa; --v2: #8b5cf6; --pink: #e879f9; --up: #4ade80; --down: #f87171; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: "Inter", system-ui, sans-serif; background: var(--bg); color: var(--text); font-size: 0.95rem; }
+    a { color: inherit; text-decoration: none; }
+    .app { display: grid; grid-template-columns: 230px 1fr; min-height: calc(100vh - 38px); }
+    aside { background: var(--side); border-right: 1px solid var(--line); padding: 1.5rem 1rem; position: sticky; top: 0; height: 100vh; }
+    .brand { display: flex; gap: 0.6rem; align-items: center; font-weight: 700; padding: 0 0.6rem 1.8rem; }
+    .brand i { width: 26px; height: 26px; border-radius: 8px; background: linear-gradient(135deg, var(--v2), var(--pink)); }
+    aside nav a { display: block; padding: 0.65rem 0.8rem; border-radius: 10px; color: var(--muted); margin-bottom: 0.2rem; transition: background .2s, color .2s; }
+    aside nav a:hover { color: var(--text); background: rgba(167,139,250,.06); }
+    aside nav a.on { color: var(--text); background: rgba(139,92,246,.16); }
+    main { padding: 1.8rem clamp(1rem, 3vw, 2.2rem) 3rem; min-width: 0; }
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.6rem; }
+    .top h1 { font-size: 1.5rem; letter-spacing: -0.02em; }
+    .top p { color: var(--muted); font-size: 0.88rem; }
+    .seg { display: inline-flex; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 4px; }
+    .seg button { border: 0; background: none; color: var(--muted); font: inherit; font-weight: 500; padding: 0.45rem 0.9rem; border-radius: 9px; cursor: pointer; }
+    .seg button.on { background: var(--v2); color: #fff; }
+
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1rem; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 1.2rem 1.3rem; }
+    .kpi span { color: var(--muted); font-size: 0.83rem; }
+    .kpi strong { display: block; font-size: 1.65rem; letter-spacing: -0.02em; margin: 0.35rem 0; font-family: "JetBrains Mono", monospace; font-weight: 500; }
+    .delta { font-size: 0.8rem; font-weight: 600; padding: 0.15rem 0.5rem; border-radius: 999px; }
+    .delta.up { color: var(--up); background: rgba(74,222,128,.1); } .delta.down { color: var(--down); background: rgba(248,113,113,.1); }
+
+    .grid2 { display: grid; grid-template-columns: 2fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+    .card h2 { font-size: 1rem; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: baseline; }
+    .card h2 small { color: var(--muted); font-weight: 400; font-size: 0.8rem; }
+    .chart { position: relative; height: 280px; }
+    canvas { width: 100%; height: 100%; display: block; }
+    .tip { position: absolute; pointer-events: none; background: #1d1830; border: 1px solid #3a3058; border-radius: 10px; padding: 0.45rem 0.7rem; font-size: 0.8rem; opacity: 0; transform: translate(-50%, -120%); transition: opacity .15s; white-space: nowrap; }
+    .bars { display: grid; gap: 0.95rem; }
+    .bar-row { display: grid; gap: 0.35rem; }
+    .bar-row div:first-child { display: flex; justify-content: space-between; font-size: 0.88rem; }
+    .bar-row div:first-child span:last-child { color: var(--muted); font-family: "JetBrains Mono", monospace; }
+    .track { height: 8px; border-radius: 999px; background: #1d1830; overflow: hidden; }
+    .fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--v2), var(--pink)); width: 0; transition: width .8s cubic-bezier(.22,1,.36,1); }
+
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 0.8rem 0.6rem; border-bottom: 1px solid var(--line); }
+    th { color: var(--muted); font-weight: 500; font-size: 0.82rem; }
+    th button { background: none; border: 0; color: inherit; font: inherit; cursor: pointer; }
+    th button::after { content: " ↕"; opacity: .5; }
+    th button[data-dir="asc"]::after { content: " ↑"; opacity: 1; } th button[data-dir="desc"]::after { content: " ↓"; opacity: 1; }
+    td.num { font-family: "JetBrains Mono", monospace; }
+    tbody tr:hover { background: rgba(167,139,250,.04); }
+    .tablewrap { overflow-x: auto; }
+
+    @media (max-width: 1100px) { .kpis { grid-template-columns: repeat(2, 1fr); } .grid2 { grid-template-columns: 1fr; } }
+    @media (max-width: 760px) {
+      .app { grid-template-columns: 1fr; }
+      aside { position: static; height: auto; padding: 0.8rem; display: flex; align-items: center; gap: 0.5rem; overflow-x: auto; }
+      .brand { padding: 0 0.6rem 0 0; }
+      aside nav { display: flex; gap: 0.25rem; }
+      aside nav a { white-space: nowrap; margin: 0; }
+      .kpis { grid-template-columns: 1fr 1fr; }
+      .kpi strong { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    <span><strong>Projet de démonstration</strong> — toutes les données sont fictives et générées aléatoirement.</span>
+    <a href="../index.html#projets">← Retour au portfolio</a>
+  </div>
+
+  <div class="app">
+    <aside>
+      <div class="brand"><i></i>Analytics</div>
+      <nav>
+        <a href="#apercu" class="on">Vue d'ensemble</a>
+        <a href="#trafic">Trafic</a>
+        <a href="#sources">Sources</a>
+        <a href="#pages">Pages</a>
+      </nav>
+    </aside>
+
+    <main>
+      <div class="top" id="apercu">
+        <div><h1>Vue d'ensemble</h1><p>Données de démonstration générées dans le navigateur</p></div>
+        <div class="seg" role="group" aria-label="Période">
+          <button data-days="7">7 jours</button><button data-days="30" class="on">30 jours</button><button data-days="90">90 jours</button>
+        </div>
+      </div>
+
+      <div class="kpis" id="kpis"></div>
+
+      <div class="grid2">
+        <div class="card" id="trafic"><h2>Visiteurs <small id="range"></small></h2><div class="chart"><canvas id="line"></canvas><div class="tip" id="tip"></div></div></div>
+        <div class="card" id="sources"><h2>Sources de trafic</h2><div class="bars" id="bars"></div></div>
+      </div>
+
+      <div class="card" id="pages">
+        <h2>Pages les plus vues <small>Cliquez sur une colonne pour trier</small></h2>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th><button data-key="page">Page</button></th><th><button data-key="views">Vues</button></th><th><button data-key="time">Temps moyen</button></th><th><button data-key="bounce">Rebond</button></th></tr></thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Générateur pseudo-aléatoire déterministe (mêmes données pour une même période)
+    const rng = (seed) => () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+    const nf = new Intl.NumberFormat("fr-FR");
+    let series = [], days = 30;
+
+    function generate(n) {
+      const r = rng(n * 97 + 13);
+      let v = 300 + r() * 120;
+      series = Array.from({ length: n }, (_, i) => {
+        v = Math.max(120, v + (r() - 0.42) * 60 + Math.sin(i / 3) * 18);
+        const d = new Date(); d.setDate(d.getDate() - (n - 1 - i));
+        return { date: d, value: Math.round(v) };
+      });
+      const total = series.reduce((s, p) => s + p.value, 0);
+      const k = [
+        ["Visiteurs", nf.format(total), (r() * 18 + 2).toFixed(1), true],
+        ["Pages vues", nf.format(Math.round(total * (2.1 + r()))), (r() * 12 + 1).toFixed(1), true],
+        ["Taux de conversion", (2 + r() * 3).toFixed(1).replace(".", ",") + " %", (r() * 6).toFixed(1), r() > 0.3],
+        ["Durée moyenne", `${1 + Math.floor(r() * 3)} min ${String(Math.floor(r() * 60)).padStart(2, "0")} s`, (r() * 8).toFixed(1), r() > 0.5],
+      ];
+      document.getElementById("kpis").innerHTML = k.map(([l, v, d, up]) =>
+        `<div class="card kpi"><span>${l}</span><strong>${v}</strong><span class="delta ${up ? "up" : "down"}">${up ? "▲" : "▼"} ${d.replace(".", ",")} %</span></div>`).join("");
+
+      const src = [["Recherche", 30 + r() * 20], ["Direct", 15 + r() * 15], ["Réseaux sociaux", 10 + r() * 15], ["Discord", 8 + r() * 12], ["Référents", 4 + r() * 8]];
+      const sum = src.reduce((s, x) => s + x[1], 0);
+      const bars = document.getElementById("bars");
+      bars.innerHTML = src.map(([n, v]) => `<div class="bar-row"><div><span>${n}</span><span>${Math.round(v / sum * 100)} %</span></div><div class="track"><div class="fill" data-w="${v / sum * 100 * 1.8}"></div></div></div>`).join("");
+      requestAnimationFrame(() => bars.querySelectorAll(".fill").forEach(f => f.style.width = Math.min(100, f.dataset.w) + "%"));
+
+      rows = ["/", "/tarifs", "/blog/guide-css-grid", "/fonctionnalites", "/contact", "/blog/performance-web"].map(p => ({
+        page: p, views: Math.round(total * (0.05 + r() * 0.35)), time: Math.round(30 + r() * 220), bounce: Math.round(20 + r() * 50),
+      }));
+      sortRows("views", "desc");
+      const f = { day: "numeric", month: "short" };
+      document.getElementById("range").textContent = `${series[0].date.toLocaleDateString("fr-FR", f)} – ${series[n - 1].date.toLocaleDateString("fr-FR", f)}`;
+      drawLine();
+    }
+
+    // Graphique linéaire en Canvas
+    const canvas = document.getElementById("line"), ctx = canvas.getContext("2d"), tip = document.getElementById("tip");
+    let pts = [], hover = -1;
+    function drawLine() {
+      const dpr = Math.min(devicePixelRatio || 1, 2), w = canvas.clientWidth, h = canvas.clientHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      const pad = { l: 40, r: 10, t: 10, b: 26 };
+      const max = Math.max(...series.map(p => p.value)) * 1.1, min = 0;
+      const x = i => pad.l + (i / (series.length - 1)) * (w - pad.l - pad.r);
+      const y = v => pad.t + (1 - (v - min) / (max - min)) * (h - pad.t - pad.b);
+      ctx.font = "11px Inter, sans-serif"; ctx.fillStyle = "#6d6782"; ctx.strokeStyle = "#1f1a2f"; ctx.lineWidth = 1;
+      for (let g = 0; g <= 4; g++) {
+        const v = (max / 4) * g, gy = y(v);
+        ctx.beginPath(); ctx.moveTo(pad.l, gy); ctx.lineTo(w - pad.r, gy); ctx.stroke();
+        ctx.fillText(Math.round(v), 4, gy + 4);
+      }
+      pts = series.map((p, i) => [x(i), y(p.value)]);
+      const grad = ctx.createLinearGradient(0, pad.t, 0, h - pad.b);
+      grad.addColorStop(0, "rgba(167,139,250,.35)"); grad.addColorStop(1, "rgba(167,139,250,0)");
+      ctx.beginPath(); pts.forEach(([px, py], i) => i ? ctx.lineTo(px, py) : ctx.moveTo(px, py));
+      ctx.lineTo(pts[pts.length - 1][0], h - pad.b); ctx.lineTo(pts[0][0], h - pad.b); ctx.closePath(); ctx.fillStyle = grad; ctx.fill();
+      ctx.beginPath(); pts.forEach(([px, py], i) => i ? ctx.lineTo(px, py) : ctx.moveTo(px, py));
+      ctx.strokeStyle = "#a78bfa"; ctx.lineWidth = 2.2; ctx.lineJoin = "round"; ctx.stroke();
+      if (hover >= 0) {
+        const [hx, hy] = pts[hover];
+        ctx.strokeStyle = "rgba(167,139,250,.35)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(hx, pad.t); ctx.lineTo(hx, h - pad.b); ctx.stroke();
+        ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(hx, hy, 4.5, 0, 7); ctx.fill();
+        ctx.strokeStyle = "#8b5cf6"; ctx.lineWidth = 2; ctx.stroke();
+      }
+    }
+    canvas.addEventListener("pointermove", (e) => {
+      const r = canvas.getBoundingClientRect(), mx = e.clientX - r.left;
+      let best = 0; pts.forEach(([px], i) => { if (Math.abs(px - mx) < Math.abs(pts[best][0] - mx)) best = i; });
+      hover = best; drawLine();
+      const p = series[best];
+      tip.innerHTML = `<b>${nf.format(p.value)}</b> visiteurs · ${p.date.toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}`;
+      tip.style.left = pts[best][0] + "px"; tip.style.top = pts[best][1] + "px"; tip.style.opacity = 1;
+    });
+    canvas.addEventListener("pointerleave", () => { hover = -1; tip.style.opacity = 0; drawLine(); });
+    let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(drawLine, 120); });
+
+    // Tableau triable
+    let rows = [];
+    function sortRows(key, dir) {
+      rows.sort((a, b) => (a[key] > b[key] ? 1 : -1) * (dir === "asc" ? 1 : -1));
+      document.querySelectorAll("th button").forEach(b => b.dataset.key === key ? b.dataset.dir = dir : delete b.dataset.dir);
+      document.getElementById("tbody").innerHTML = rows.map(r =>
+        `<tr><td>${r.page}</td><td class="num">${nf.format(r.views)}</td><td class="num">${Math.floor(r.time / 60)} min ${String(r.time % 60).padStart(2, "0")} s</td><td class="num">${r.bounce} %</td></tr>`).join("");
+    }
+    document.querySelectorAll("th button").forEach(b => b.addEventListener("click", () => sortRows(b.dataset.key, b.dataset.dir === "desc" ? "asc" : "desc")));
+
+    // Période
+    document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll(".seg button").forEach(x => x.classList.toggle("on", x === b));
+      generate(Number(b.dataset.days));
+    }));
+
+    // Lien actif de la barre latérale
+    const links = document.querySelectorAll("aside nav a");
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+    }), { rootMargin: "-40% 0px -55% 0px" });
+    ["apercu", "trafic", "sources", "pages"].forEach(id => io.observe(document.getElementById(id)));
+
+    generate(days);
+  </script>
+</body>
+</html>

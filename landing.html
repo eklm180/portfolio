@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flowtask — Landing page (projet de démonstration)</title>
+  <meta name="description" content="Projet de démonstration : landing page d'une application fictive de gestion de tâches." />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="demo.css" />
+  <style>
+    :root { --bg: #070b16; --card: #0e1526; --line: #1c2740; --text: #e7ecf5; --muted: #8b97ad; --sky: #38bdf8; --indigo: #6366f1; --grad: linear-gradient(135deg, var(--sky), var(--indigo)); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: "Inter", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(100% - 2.5rem, 1080px); margin-inline: auto; }
+    .bar { display: flex; justify-content: space-between; align-items: center; height: 72px; }
+    .logo { display: flex; gap: 0.55rem; align-items: center; font-weight: 800; font-size: 1.15rem; }
+    .logo i { width: 22px; height: 22px; border-radius: 7px; background: var(--grad); }
+    .bar nav { display: flex; gap: 1.6rem; align-items: center; font-size: 0.93rem; color: var(--muted); }
+    .bar nav a:hover { color: var(--text); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.8rem 1.4rem; border-radius: 12px; font-weight: 600; border: 0; cursor: pointer; font: inherit; font-weight: 600; transition: transform .25s, box-shadow .25s; }
+    .btn-p { background: var(--grad); color: #fff; box-shadow: 0 10px 30px -10px rgba(99,102,241,.7); }
+    .btn-p:hover { transform: translateY(-2px); }
+    .btn-g { border: 1px solid var(--line); color: var(--text); background: transparent; }
+    .btn-g:hover { border-color: #334366; }
+
+    .hero { text-align: center; padding: 5.5rem 0 4.5rem; position: relative; }
+    .hero::before { content: ""; position: absolute; inset: -80px 10% auto; height: 420px; background: radial-gradient(closest-side, rgba(56,189,248,.25), transparent); z-index: -1; filter: blur(20px); }
+    .chip { display: inline-block; padding: 0.35rem 0.9rem; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: #7dd3fc; font-size: 0.82rem; margin-bottom: 1.5rem; }
+    .hero h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); line-height: 1.05; letter-spacing: -0.04em; font-weight: 800; }
+    .hero h1 span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero p { max-width: 36rem; margin: 1.3rem auto 2.2rem; color: var(--muted); font-size: 1.12rem; }
+    .hero .cta { display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; }
+
+    section { padding: 4.5rem 0; }
+    .h { text-align: center; margin-bottom: 3rem; }
+    .h h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -0.03em; font-weight: 800; }
+    .h p { color: var(--muted); margin-top: 0.5rem; }
+
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+    .f { padding: 1.8rem; background: var(--card); border: 1px solid var(--line); border-radius: 18px; }
+    .f b { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: rgba(56,189,248,.1); color: var(--sky); margin-bottom: 1rem; font-size: 1.2rem; }
+    .f h3 { font-size: 1.1rem; margin-bottom: 0.4rem; }
+    .f p { color: var(--muted); font-size: 0.94rem; }
+
+    .toggle { display: flex; justify-content: center; align-items: center; gap: 0.8rem; margin-bottom: 2.5rem; color: var(--muted); font-size: 0.95rem; }
+    .switch { width: 52px; height: 28px; border-radius: 999px; background: var(--line); border: 0; position: relative; cursor: pointer; transition: background .3s; }
+    .switch::after { content: ""; position: absolute; top: 4px; left: 4px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .3s; }
+    .switch[aria-checked="true"] { background: var(--indigo); }
+    .switch[aria-checked="true"]::after { transform: translateX(24px); }
+    .save { color: #4ade80; font-weight: 600; }
+    .pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; align-items: stretch; }
+    .plan { padding: 2rem; border-radius: 20px; background: var(--card); border: 1px solid var(--line); display: flex; flex-direction: column; }
+    .plan.pop { border-color: var(--indigo); box-shadow: 0 30px 60px -30px rgba(99,102,241,.6); position: relative; }
+    .plan.pop::before { content: "Populaire"; position: absolute; top: -12px; left: 2rem; padding: 0.2rem 0.7rem; border-radius: 999px; background: var(--grad); font-size: 0.75rem; font-weight: 700; }
+    .plan h3 { font-size: 1.05rem; color: var(--muted); font-weight: 600; }
+    .price { font-size: 2.6rem; font-weight: 800; margin: 0.6rem 0 0.2rem; letter-spacing: -0.03em; }
+    .price small { font-size: 0.95rem; color: var(--muted); font-weight: 500; }
+    .plan ul { list-style: none; margin: 1.3rem 0 1.8rem; display: grid; gap: 0.6rem; font-size: 0.94rem; color: #c5cee0; }
+    .plan li::before { content: "✓"; color: var(--sky); margin-right: 0.6rem; }
+    .plan .btn { margin-top: auto; }
+
+    .faq { max-width: 720px; margin: 0 auto; display: grid; gap: 0.8rem; }
+    details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem 1.3rem; }
+    summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+    summary::after { content: "+"; color: var(--sky); font-size: 1.3rem; line-height: 1; transition: transform .3s; }
+    details[open] summary::after { transform: rotate(45deg); }
+    details p { color: var(--muted); margin-top: 0.7rem; }
+
+    .signup { max-width: 640px; margin: 0 auto; padding: 2.5rem; border-radius: 24px; text-align: center; background: linear-gradient(160deg, #111b34, #0b1120); border: 1px solid var(--line); }
+    .signup h2 { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.03em; }
+    .signup p { color: var(--muted); margin: 0.5rem 0 1.5rem; }
+    form { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+    input { flex: 1 1 240px; padding: 0.85rem 1rem; border-radius: 12px; border: 1px solid var(--line); background: #070b16; color: var(--text); font: inherit; }
+    input:focus { outline: 2px solid var(--indigo); border-color: transparent; }
+    input[aria-invalid="true"] { border-color: #f87171; }
+    .msg { min-height: 1.5rem; margin-top: 0.9rem; font-size: 0.92rem; }
+    .msg.err { color: #f87171; } .msg.ok { color: #4ade80; }
+    footer { text-align: center; padding: 2.5rem 0; color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--line); margin-top: 3rem; }
+
+    @media (max-width: 860px) {
+      .features, .pricing { grid-template-columns: 1fr; }
+      .bar nav a:not(.btn) { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    <span><strong>Projet de démonstration</strong> — « Flowtask » est un produit fictif. Aucune donnée n'est envoyée.</span>
+    <a href="../index.html#projets">← Retour au portfolio</a>
+  </div>
+
+  <header class="wrap bar">
+    <a href="#top" class="logo"><i></i>Flowtask</a>
+    <nav><a href="#fonctionnalites">Fonctionnalités</a><a href="#tarifs">Tarifs</a><a href="#faq">FAQ</a><a href="#inscription" class="btn btn-p">Essayer</a></nav>
+  </header>
+
+  <main id="top">
+    <section class="wrap hero">
+      <span class="chip">✦ Nouvelle version</span>
+      <h1>Organisez vos projets<br /><span>sans effort</span></h1>
+      <p>Tâches, échéances et collaboration réunies dans une interface claire, pensée pour les petites équipes.</p>
+      <div class="cta"><a href="#inscription" class="btn btn-p">Commencer gratuitement</a><a href="#fonctionnalites" class="btn btn-g">Voir les fonctionnalités</a></div>
+    </section>
+
+    <section class="wrap" id="fonctionnalites">
+      <div class="h"><h2>Tout ce qu'il faut, rien de trop</h2><p>Trois fonctionnalités au cœur du produit.</p></div>
+      <div class="features">
+        <div class="f"><b>▦</b><h3>Tableaux Kanban</h3><p>Glissez vos tâches d'une colonne à l'autre et suivez l'avancement d'un coup d'œil.</p></div>
+        <div class="f"><b>◷</b><h3>Échéances claires</h3><p>Rappels automatiques et vue calendrier pour ne rien laisser passer.</p></div>
+        <div class="f"><b>⚇</b><h3>Collaboration</h3><p>Commentaires, mentions et partage de fichiers au même endroit.</p></div>
+      </div>
+    </section>
+
+    <section class="wrap" id="tarifs">
+      <div class="h"><h2>Des tarifs simples</h2><p>Changez de formule à tout moment.</p></div>
+      <div class="toggle">
+        <span>Mensuel</span>
+        <button class="switch" role="switch" aria-checked="false" aria-label="Facturation annuelle" id="billing"></button>
+        <span>Annuel <span class="save">−20 %</span></span>
+      </div>
+      <div class="pricing">
+        <div class="plan"><h3>Découverte</h3><div class="price" data-m="0" data-y="0"></div><ul><li>3 projets</li><li>1 utilisateur</li><li>Tableaux Kanban</li></ul><a href="#inscription" class="btn btn-g">Choisir</a></div>
+        <div class="plan pop"><h3>Équipe</h3><div class="price" data-m="9" data-y="7.2"></div><ul><li>Projets illimités</li><li>Jusqu'à 10 utilisateurs</li><li>Rappels et calendrier</li><li>Support prioritaire</li></ul><a href="#inscription" class="btn btn-p">Choisir</a></div>
+        <div class="plan"><h3>Entreprise</h3><div class="price" data-m="19" data-y="15.2"></div><ul><li>Utilisateurs illimités</li><li>Rôles et permissions</li><li>Export des données</li></ul><a href="#inscription" class="btn btn-g">Choisir</a></div>
+      </div>
+    </section>
+
+    <section class="wrap" id="faq">
+      <div class="h"><h2>Questions fréquentes</h2></div>
+      <div class="faq">
+        <details><summary>Puis-je changer de formule plus tard ?</summary><p>Oui, le changement est immédiat et le montant est calculé au prorata.</p></details>
+        <details><summary>Faut-il une carte bancaire pour commencer ?</summary><p>Non, la formule Découverte est gratuite et sans engagement.</p></details>
+        <details><summary>Mes données sont-elles exportables ?</summary><p>Oui, au format CSV ou JSON depuis les paramètres du compte.</p></details>
+      </div>
+    </section>
+
+    <section class="wrap" id="inscription">
+      <div class="signup">
+        <h2>Prêt à essayer ?</h2>
+        <p>Entrez votre email pour rejoindre la liste d'attente.</p>
+        <form id="form" novalidate>
+          <input type="email" id="email" placeholder="vous@exemple.com" aria-label="Adresse email" autocomplete="email" />
+          <button class="btn btn-p" type="submit">Rejoindre</button>
+        </form>
+        <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>Projet de démonstration — Flowtask est un produit fictif.</footer>
+
+  <script>
+    // Bascule mensuel / annuel
+    const sw = document.getElementById("billing");
+    const fmt = (n) => n.toLocaleString("fr-FR", { maximumFractionDigits: 2 }) + " €";
+    const render = (yearly) => document.querySelectorAll(".price").forEach(p => {
+      p.innerHTML = `${fmt(Number(yearly ? p.dataset.y : p.dataset.m))}<small> / mois${yearly && p.dataset.y !== "0" ? ", facturé annuellement" : ""}</small>`;
+    });
+    sw.addEventListener("click", () => { const on = sw.getAttribute("aria-checked") !== "true"; sw.setAttribute("aria-checked", on); render(on); });
+    render(false);
+
+    // Formulaire : validation côté client uniquement (démo, aucun envoi)
+    const form = document.getElementById("form"), email = document.getElementById("email"), msg = document.getElementById("msg");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim());
+      email.setAttribute("aria-invalid", !ok);
+      msg.className = "msg " + (ok ? "ok" : "err");
+      msg.textContent = ok ? "Adresse valide ✓ — démo : aucune donnée n'a été envoyée." : "Veuillez saisir une adresse email valide.";
+      if (ok) form.reset();
+    });
+  </script>
+</body>
+</html>

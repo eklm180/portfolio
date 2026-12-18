@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" font-family="Arial, sans-serif">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b1230"/><stop offset="1" stop-color="#0a0812"/></linearGradient>
+<linearGradient id="hero" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset=".6" stop-color="#7c3aed"/><stop offset="1" stop-color="#db2777"/></linearGradient></defs>
+<rect width="640" height="400" fill="url(#bg)"/>
+<g transform="translate(60 40)"><rect width="520" height="340" rx="12" fill="#111019"/><rect x=".5" y=".5" width="519" height="339" rx="12" fill="none" stroke="#25213a"/>
+<rect x="16" y="16" width="488" height="150" rx="10" fill="url(#hero)"/>
+<g fill="#fff" opacity=".22"><circle cx="420" cy="50" r="2"/><circle cx="460" cy="90" r="1.5"/><circle cx="380" cy="120" r="2"/><circle cx="470" cy="140" r="1.5"/><circle cx="330" cy="40" r="1.5"/></g>
+<circle cx="440" cy="92" r="36" fill="#fff" opacity=".12"/><circle cx="440" cy="92" r="22" fill="#fff" opacity=".18"/>
+<text x="38" y="66" font-size="26" font-weight="bold" fill="#fff">Nebula</text><text x="38" y="88" font-size="12" fill="#e0e7ff">Communauté de démonstration</text>
+<rect x="38" y="108" width="92" height="26" rx="13" fill="#fff"/><rect x="140" y="108" width="92" height="26" rx="13" fill="none" stroke="#e0e7ff" stroke-opacity=".7"/>
+<g transform="translate(16 180)"><rect width="156" height="64" rx="9" fill="#1a1828"/><text x="14" y="28" font-size="16" fill="#a5b4fc">#</text><rect x="30" y="18" width="70" height="6" rx="3" fill="#cbd5e1"/><rect x="14" y="40" width="120" height="5" rx="2.5" fill="#3f3b57"/></g>
+<g transform="translate(182 180)"><rect width="156" height="64" rx="9" fill="#1a1828"/><text x="14" y="28" font-size="16" fill="#a5b4fc">#</text><rect x="30" y="18" width="70" height="6" rx="3" fill="#cbd5e1"/><rect x="14" y="40" width="120" height="5" rx="2.5" fill="#3f3b57"/></g>
+<g transform="translate(348 180)"><rect width="156" height="64" rx="9" fill="#1a1828"/><text x="14" y="28" font-size="16" fill="#a5b4fc">#</text><rect x="30" y="18" width="70" height="6" rx="3" fill="#cbd5e1"/><rect x="14" y="40" width="120" height="5" rx="2.5" fill="#3f3b57"/></g>
+<g transform="translate(16 256)"><rect width="488" height="68" rx="9" fill="#1a1828"/>
+<circle cx="36" cy="34" r="16" fill="#6366f1"/><circle cx="146" cy="34" r="16" fill="#a855f7"/><circle cx="256" cy="34" r="16" fill="#ec4899"/><circle cx="366" cy="34" r="16" fill="#14b8a6"/>
+<rect x="58" y="26" width="54" height="6" rx="3" fill="#cbd5e1"/><rect x="58" y="38" width="36" height="5" rx="2.5" fill="#4b4766"/>
+<rect x="168" y="26" width="54" height="6" rx="3" fill="#cbd5e1"/><rect x="168" y="38" width="36" height="5" rx="2.5" fill="#4b4766"/>
+<rect x="278" y="26" width="54" height="6" rx="3" fill="#cbd5e1"/><rect x="278" y="38" width="36" height="5" rx="2.5" fill="#4b4766"/>
+<rect x="388" y="26" width="54" height="6" rx="3" fill="#cbd5e1"/><rect x="388" y="38" width="36" height="5" rx="2.5" fill="#4b4766"/></g>
+</g></svg>

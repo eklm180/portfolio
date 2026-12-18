@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nebula — Site communautaire Discord (projet de démonstration)</title>
+  <meta name="description" content="Projet de démonstration : site d'un serveur Discord communautaire fictif." />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="demo.css" />
+  <style>
+    :root { --bg: #0b0a12; --card: #14121f; --line: #25213a; --text: #eceaf6; --muted: #918cab; --indigo: #6366f1; --violet: #8b5cf6; --pink: #ec4899; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: "Inter", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(100% - 2.5rem, 1100px); margin-inline: auto; }
+    h1, h2, h3 { font-family: "Space Grotesk", sans-serif; letter-spacing: -0.02em; }
+    .bar { display: flex; align-items: center; justify-content: space-between; height: 70px; }
+    .logo { display: flex; align-items: center; gap: 0.6rem; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 1.2rem; }
+    .logo i { width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #c4b5fd, var(--indigo) 60%, #312e81); box-shadow: 0 0 20px rgba(99,102,241,.6); }
+    .bar nav { display: flex; gap: 1.6rem; color: var(--muted); font-size: 0.93rem; }
+    .bar nav a:hover { color: var(--text); }
+
+    .hero { position: relative; margin-top: 1rem; border-radius: 28px; overflow: hidden; padding: clamp(2.5rem, 7vw, 5rem); background: linear-gradient(135deg, #4f46e5, #7c3aed 55%, #db2777); }
+    .hero::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(2px 2px at 20% 30%, #fff8, transparent), radial-gradient(1.5px 1.5px at 70% 20%, #fff8, transparent), radial-gradient(2px 2px at 85% 70%, #fff6, transparent), radial-gradient(1.5px 1.5px at 40% 80%, #fff6, transparent), radial-gradient(1px 1px at 60% 50%, #fff8, transparent); }
+    .hero::after { content: ""; position: absolute; right: -80px; top: -80px; width: 380px; height: 380px; border-radius: 50%; background: rgba(255,255,255,.08); box-shadow: 0 0 0 60px rgba(255,255,255,.04); }
+    .hero > * { position: relative; z-index: 1; }
+    .hero h1 { font-size: clamp(2.6rem, 7vw, 4.6rem); line-height: 1; }
+    .hero p { max-width: 32rem; margin: 1rem 0 2rem; color: #e0e7ff; font-size: 1.1rem; }
+    .btns { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 0.85rem 1.4rem; border-radius: 12px; font-weight: 600; transition: transform .25s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-w { background: #fff; color: #312e81; }
+    .btn-o { border: 1px solid rgba(255,255,255,.5); color: #fff; }
+    .stats { display: flex; gap: 2.5rem; margin-top: 2.5rem; flex-wrap: wrap; }
+    .stats strong { display: block; font-family: "Space Grotesk", sans-serif; font-size: 1.9rem; }
+    .stats span { color: #e0e7ff; font-size: 0.85rem; }
+
+    section { padding: 4.5rem 0 0; }
+    .h { margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; }
+    .h h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); }
+    .h p { color: var(--muted); }
+
+    .channels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .ch { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 1.4rem; transition: border-color .3s, transform .3s; }
+    .ch:hover { border-color: #4338ca; transform: translateY(-3px); }
+    .ch h3 { font-size: 1.05rem; display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.4rem; }
+    .ch h3 b { color: #a5b4fc; font-weight: 600; }
+    .ch p { color: var(--muted); font-size: 0.93rem; }
+
+    .tabs { display: inline-flex; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 4px; }
+    .tabs button { border: 0; background: none; color: var(--muted); font: inherit; font-weight: 500; font-size: 0.9rem; padding: 0.45rem 0.9rem; border-radius: 9px; cursor: pointer; }
+    .tabs button.on { background: var(--indigo); color: #fff; }
+    .events { display: grid; gap: 0.8rem; }
+    .ev { display: grid; grid-template-columns: 70px 1fr auto; gap: 1.2rem; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 1rem 1.3rem; }
+    .date { text-align: center; border-radius: 12px; padding: 0.5rem 0; background: rgba(99,102,241,.12); }
+    .date strong { display: block; font-family: "Space Grotesk", sans-serif; font-size: 1.5rem; line-height: 1; }
+    .date span { font-size: 0.75rem; color: #a5b4fc; text-transform: uppercase; }
+    .ev h3 { font-size: 1.05rem; }
+    .ev p { color: var(--muted); font-size: 0.9rem; }
+    .cat { font-size: 0.75rem; padding: 0.25rem 0.65rem; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+
+    .team { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .m { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 1.5rem; text-align: center; }
+    .av { width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 0.8rem; display: grid; place-items: center; font-weight: 700; font-family: "Space Grotesk", sans-serif; font-size: 1.3rem; }
+    .m h3 { font-size: 1rem; }
+    .role { display: inline-block; margin-top: 0.4rem; font-size: 0.78rem; padding: 0.2rem 0.6rem; border-radius: 999px; }
+
+    .rules { display: grid; gap: 0.7rem; }
+    details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.2rem; }
+    summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; gap: 0.8rem; align-items: center; }
+    summary b { color: #a5b4fc; font-family: "Space Grotesk", sans-serif; }
+    summary::after { content: "⌄"; margin-left: auto; color: var(--muted); transition: transform .3s; }
+    details[open] summary::after { transform: rotate(180deg); }
+    details p { color: var(--muted); margin-top: 0.6rem; padding-left: 1.9rem; }
+    footer { text-align: center; padding: 4rem 0 2.5rem; color: var(--muted); font-size: 0.88rem; }
+
+    @media (max-width: 900px) { .channels { grid-template-columns: 1fr 1fr; } .team { grid-template-columns: 1fr 1fr; } .bar nav { display: none; } }
+    @media (max-width: 560px) { .channels { grid-template-columns: 1fr; } .ev { grid-template-columns: 60px 1fr; } .cat { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    <span><strong>Projet de démonstration</strong> — « Nebula » est un serveur fictif ; membres, équipe et événements sont inventés.</span>
+    <a href="../index.html#projets">← Retour au portfolio</a>
+  </div>
+
+  <header class="wrap bar">
+    <a href="#top" class="logo"><i></i>Nebula</a>
+    <nav><a href="#salons">Salons</a><a href="#evenements">Événements</a><a href="#equipe">Équipe</a><a href="#reglement">Règlement</a></nav>
+  </header>
+
+  <main class="wrap" id="top">
+    <div class="hero">
+      <h1>Nebula</h1>
+      <p>Une communauté conviviale autour du jeu vidéo, de la création et du développement.</p>
+      <div class="btns"><a href="#salons" class="btn btn-w">Découvrir les salons</a><a href="#reglement" class="btn btn-o">Lire le règlement</a></div>
+      <div class="stats">
+        <div><strong data-count="4200">0</strong><span>membres (fictif)</span></div>
+        <div><strong data-count="38">0</strong><span>salons</span></div>
+        <div><strong data-count="12">0</strong><span>événements / mois</span></div>
+      </div>
+    </div>
+
+    <section id="salons">
+      <div class="h"><div><h2>Les salons</h2><p>Un espace pour chaque centre d'intérêt.</p></div></div>
+      <div class="channels">
+        <article class="ch"><h3><b>#</b>annonces</h3><p>Nouveautés du serveur et informations importantes.</p></article>
+        <article class="ch"><h3><b>#</b>discussion</h3><p>Le salon principal pour échanger avec la communauté.</p></article>
+        <article class="ch"><h3><b>#</b>entraide-dev</h3><p>Questions de code, revues et conseils entre développeurs.</p></article>
+        <article class="ch"><h3><b>#</b>créations</h3><p>Partagez vos dessins, musiques, vidéos et projets.</p></article>
+        <article class="ch"><h3><b>#</b>sessions-jeu</h3><p>Organisez des parties et trouvez des coéquipiers.</p></article>
+        <article class="ch"><h3><b>#</b>suggestions</h3><p>Proposez des idées pour améliorer le serveur.</p></article>
+      </div>
+    </section>
+
+    <section id="evenements">
+      <div class="h">
+        <div><h2>Événements</h2><p>Dates générées à partir d'aujourd'hui pour la démo.</p></div>
+        <div class="tabs" role="group" aria-label="Filtrer les événements">
+          <button class="on" data-f="all">Tous</button><button data-f="Jeu">Jeu</button><button data-f="Dev">Dev</button><button data-f="Créa">Créa</button>
+        </div>
+      </div>
+      <div class="events" id="events"></div>
+    </section>
+
+    <section id="equipe">
+      <div class="h"><div><h2>L'équipe</h2><p>Pseudonymes fictifs, à titre d'exemple.</p></div></div>
+      <div class="team" id="team"></div>
+    </section>
+
+    <section id="reglement">
+      <div class="h"><div><h2>Règlement</h2><p>Les règles essentielles pour une communauté agréable.</p></div></div>
+      <div class="rules">
+        <details open><summary><b>01</b>Respect avant tout</summary><p>Aucune insulte, discrimination ou harcèlement ne sera toléré.</p></details>
+        <details><summary><b>02</b>Pas de spam</summary><p>Évitez les messages répétés, les mentions abusives et la publicité non autorisée.</p></details>
+        <details><summary><b>03</b>Le bon salon</summary><p>Publiez dans le salon adapté au sujet pour garder le serveur lisible.</p></details>
+        <details><summary><b>04</b>Contenu approprié</summary><p>Aucun contenu choquant ou illégal, y compris dans les pseudos et avatars.</p></details>
+        <details><summary><b>05</b>Écoutez la modération</summary><p>En cas de désaccord, contactez un membre de l'équipe en message privé.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer>Projet de démonstration — Nebula est une communauté fictive, sans lien avec un serveur réel.</footer>
+
+  <script>
+    // Compteurs animés
+    const counters = document.querySelectorAll("[data-count]");
+    const nf = new Intl.NumberFormat("fr-FR");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    counters.forEach(el => {
+      const end = +el.dataset.count, t0 = performance.now(), dur = reduce ? 1 : 1400;
+      const tick = (t) => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = nf.format(Math.round(end * e)) + (k === 1 && end > 1000 ? "+" : ""); if (k < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    });
+
+    // Événements (dates relatives à aujourd'hui)
+    const evs = [
+      [2, "Tournoi amical", "Jeu", "Bracket à 16 joueurs, inscriptions dans #sessions-jeu."],
+      [4, "Atelier : premiers pas en JavaScript", "Dev", "Session vocale pour débutants, questions bienvenues."],
+      [7, "Défi dessin de la semaine", "Créa", "Un thème, sept jours, un vote de la communauté."],
+      [10, "Revue de code collective", "Dev", "Partagez un projet et recevez des retours bienveillants."],
+      [14, "Soirée jeux coopératifs", "Jeu", "Parties détendues en vocal, ouvertes à tous les niveaux."],
+    ];
+    const box = document.getElementById("events");
+    const renderEv = (f) => {
+      box.innerHTML = evs.filter(e => f === "all" || e[2] === f).map(([d, t, c, desc]) => {
+        const date = new Date(); date.setDate(date.getDate() + d);
+        return `<article class="ev"><div class="date"><strong>${date.getDate()}</strong><span>${date.toLocaleDateString("fr-FR", { month: "short" })}</span></div><div><h3>${t}</h3><p>${desc}</p></div><span class="cat">${c}</span></article>`;
+      }).join("");
+    };
+    document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x === b)); renderEv(b.dataset.f);
+    }));
+    renderEv("all");
+
+    // Équipe fictive
+    const team = [["Orion", "Fondateur", "#6366f1"], ["Lyra", "Administratrice", "#a855f7"], ["Vega", "Modérateur", "#ec4899"], ["Atlas", "Développeur", "#14b8a6"]];
+    document.getElementById("team").innerHTML = team.map(([n, r, c]) =>
+      `<div class="m"><div class="av" style="background:${c}22;color:${c};border:1px solid ${c}55">${n[0]}</div><h3>${n}</h3><span class="role" style="background:${c}1f;color:${c}">${r}</span></div>`).join("");
+  </script>
+</body>
+</html>

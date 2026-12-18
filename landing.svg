@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" font-family="Arial, sans-serif">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#170f2b"/><stop offset="1" stop-color="#0a0812"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy="0" r=".8"><stop offset="0" stop-color="#3b82f6" stop-opacity=".45"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></radialGradient>
+<linearGradient id="btn" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#6366f1"/></linearGradient></defs>
+<rect width="640" height="400" fill="url(#bg)"/>
+<g transform="translate(60 40)"><rect width="520" height="340" rx="12" fill="#0b1020"/><rect width="520" height="340" rx="12" fill="url(#glow)"/>
+<rect x=".5" y=".5" width="519" height="339" rx="12" fill="none" stroke="#1e293b"/>
+<rect x="24" y="20" width="16" height="16" rx="4" fill="url(#btn)"/><text x="48" y="33" font-size="13" fill="#e2e8f0" font-weight="bold">Flowtask</text>
+<rect x="300" y="25" width="40" height="6" rx="3" fill="#334155"/><rect x="350" y="25" width="40" height="6" rx="3" fill="#334155"/><rect x="420" y="18" width="76" height="20" rx="10" fill="url(#btn)"/>
+<rect x="196" y="62" width="128" height="18" rx="9" fill="#1e293b"/><rect x="210" y="69" width="100" height="4" rx="2" fill="#7dd3fc"/>
+<text x="260" y="118" font-size="24" fill="#f8fafc" text-anchor="middle" font-weight="bold">Organisez vos projets</text>
+<text x="260" y="146" font-size="24" fill="#7dd3fc" text-anchor="middle" font-weight="bold">sans effort</text>
+<rect x="160" y="162" width="200" height="6" rx="3" fill="#334155"/>
+<rect x="176" y="184" width="80" height="24" rx="12" fill="url(#btn)"/><rect x="266" y="184" width="80" height="24" rx="12" fill="none" stroke="#334155"/>
+<g transform="translate(40 232)"><rect width="136" height="88" rx="10" fill="#111827" stroke="#1e293b"/><rect x="14" y="16" width="50" height="6" rx="3" fill="#64748b"/><text x="14" y="52" font-size="20" fill="#f8fafc" font-weight="bold">0 €</text><rect x="14" y="64" width="90" height="5" rx="2.5" fill="#334155"/></g>
+<g transform="translate(192 222)"><rect width="136" height="102" rx="10" fill="#111b34" stroke="#6366f1"/><rect x="14" y="16" width="50" height="6" rx="3" fill="#a5b4fc"/><text x="14" y="54" font-size="20" fill="#f8fafc" font-weight="bold">9 €</text><rect x="14" y="66" width="90" height="5" rx="2.5" fill="#334155"/><rect x="14" y="78" width="108" height="14" rx="7" fill="url(#btn)"/></g>
+<g transform="translate(344 232)"><rect width="136" height="88" rx="10" fill="#111827" stroke="#1e293b"/><rect x="14" y="16" width="50" height="6" rx="3" fill="#64748b"/><text x="14" y="52" font-size="20" fill="#f8fafc" font-weight="bold">19 €</text><rect x="14" y="64" width="90" height="5" rx="2.5" fill="#334155"/></g>
+</g></svg>
